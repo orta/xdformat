@@ -259,8 +259,8 @@ The spec gives no key a meaning.  The keys in common use are listed in
 
 ### Design (optional section)
 
-A `## Design` section describes per-cell visual attributes: circles, shading,
-bars, and images.  [It replaces the v3 'Special' field, which designated
+A `## Design` section gives cells a visual style, such as a circle, shading,
+a border or an image.  [It replaces the v3 'Special' field, which designated
 lowercase a-z grid cells as "shaded" or "circle"; parsers may still encounter
 the v3 form in older files.]
 
@@ -283,48 +283,9 @@ closing '}'.
 Style characters are case-sensitive: a design may use both 'A'-'Z' and
 'a'-'z'.  [An illustrated puzzle can need more than 26 distinct styles.]
 
-Defined properties:
-
-* `background: circle` -- a circle in the cell
-* `background: shaded` -- the cell is shaded; the renderer chooses the color
-* `background-image: url('...')` -- an image drawn in the cell
-* `background-size: N M` -- the image spans N cells to the right and M cells
-  downward; defaults to `1 1`
-* `border-top: true` -- a line drawn on the top edge of the cell
-* `border-left: true` -- a line drawn on the left edge of the cell
-
-An image is given as a CSS `url()` with a quoted argument.  The url is either
-a data URI, which keeps the image in the file, or a reference to an image
-elsewhere:
-
-    A { background-image: url('data:image/png;base64,iVBORw0KGgo=') }
-    B { background-image: url('https://example.com/petal.png') }
-
-    ..A..
-    ..B..
-
-The quotes are required.  A quoted value is taken literally, so the ':', ';'
-and ',' inside either form of url are not read as delimiters.
-
-Prefer a data URI.  An .xd file aims to be a single self-contained document,
-and an external image makes the puzzle depend on a host that may not answer
-for as long as the file exists.
-
-An image covering more than one cell is marked at its top-left cell only,
-with 'background-size' giving its size in cells, width first.  The cells it
-covers are left unstyled:
-
-    B { background-image: url('data:image/png;base64,iVBORw0KGgo='); background-size: 2 2 }
-
-    B....
-    .....
-
-[The two counts are in cells, not the lengths or percentages CSS allows.  A
-crossword is drawn on a grid and a renderer sizes the cells, so an image's
-size is only meaningful as a count of them.]
-
-A cell may carry an image and a background together; the image is drawn over
-the background.
+The properties in common use are listed in
+[Community conventions](#design-properties).  A renderer ignores a property
+it does not know.
 
 The CSS-like parser should be able to handle:
 
@@ -354,9 +315,6 @@ The CSS-like parser should be able to handle:
   `,` delimits
 * Rejecting a comma inside a rule body, where it is never a separator:
   `background-size: 2 2`, never `background-size: 2, 2`
-
-Explicit colors and light/dark variants are under discussion in
-[#5](https://github.com/century-arcade/xdformat/issues/5).
 
 ### xdown Formatting
 
@@ -463,11 +421,11 @@ An empty literal, `{\\}`, is a line break.
 ## Community conventions
 
 The xd specification above says how a file is read.  This part names the
-metadata fields, clue metadata keys and sections that tools have agreed to
-use collectively.
+metadata fields, clue metadata keys, sections and Design properties that
+tools have agreed to use collectively.
 
-A value is free text and may carry [xdown](#xdown-formatting) markup, unless
-its entry says otherwise.
+A field, key or section holds free text that may carry
+[xdown](#xdown-formatting) markup, unless its entry says otherwise.
 
 ### Metadata fields
 
@@ -513,6 +471,52 @@ its entry says otherwise.
 Notes and End Message hold free text with xdown markup, and a blank line
 starts a new paragraph.
 
+### Design properties
+
+These go in a rule body in the [Design](#design-optional-section) section.
+
+* `background: circle` -- a circle in the cell.
+* `background: shaded` -- the cell is shaded; the renderer chooses the color.
+* `background-image: url('...')` -- an image drawn in the cell, over its
+  background if it has one.
+* `background-size: N M` -- the image covers N cells to the right and M cells
+  downward.  Defaults to `1 1`.
+* `border-top: true` -- a line drawn on the top edge of the cell.
+* `border-left: true` -- a line drawn on the left edge of the cell.
+
+A border is only drawn.  A bar that ends an entry goes in the
+[Bars](#bars-optional-section) section.
+
+An image is a CSS `url()` with a quoted argument, either a data URI, which
+keeps the image in the file, or a reference to an image elsewhere.  The quotes
+are required, since a url may contain ':', ';' and ','.
+
+    A { background-image: url('data:image/png;base64,iVBORw0KGgo=') }
+    B { background-image: url('https://example.com/petal.png') }
+
+    ..A..
+    ..B..
+
+Prefer a data URI.  An .xd file aims to be a single self-contained document,
+and an external image makes the puzzle depend on a host that may not answer
+for as long as the file exists.
+
+An image covering more than one cell is marked at its top-left cell only,
+with `background-size` giving its size in cells, width first.  The cells it
+covers are left unstyled:
+
+    B { background-image: url('data:image/png;base64,iVBORw0KGgo='); background-size: 2 2 }
+
+    B....
+    .....
+
+[The two counts are in cells, not the lengths or percentages CSS allows.  A
+crossword is drawn on a grid and a renderer sizes the cells, so an image's
+size is only meaningful as a count of them.]
+
+Explicit colors and light/dark variants are under discussion in
+[#5](https://github.com/century-arcade/xdformat/issues/5).
+
 ## CHANGELOG
 
 ### 4.0-draft
@@ -533,10 +537,11 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   should emit titlecase.
 * Metadata fields can now be xdown formatted
 * A Community conventions part lists the metadata fields, clue metadata
-  keys and sections that tools agree on, apart from the syntax.  It takes
-  over the list of standard fields, and adds Byline, Meta, Meta-Answer,
-  `^Hint:`, `^Cite:`, `^Printed:`, `^Fits:`, `## Notes`, `## End Message`
-  and `## Start`.
+  keys, sections and Design properties that tools agree on, apart from the
+  syntax.  It takes over the list of standard fields and the Design
+  section's properties, and adds Byline, Meta, Meta-Answer, `^Hint:`,
+  `^Cite:`, `^Printed:`, `^Fits:`, `## Notes`, `## End Message` and
+  `## Start`.
 * A rebus key may be assigned multiple values, declaring a Schrödinger cell.
 * The `## Design` section (adopted from Puzzmo's extension, without its
   `<style>` wrapper) replaces the 'Special' field and lowercase special cells.
