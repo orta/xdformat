@@ -27,7 +27,7 @@ class PuzzleParseError(Error):
 REBUS_SEP = " "
 
 
-UNKNOWN_CHAR = '.'
+UNKNOWN_CHAR = '?'  # an unfilled cell (v3 used '.')
 BLOCK_CHAR = '#'
 OPEN_CHAR = '_'
 ASIAN_BLOCK_CHAR = '■'  # U+25A0
