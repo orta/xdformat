@@ -316,12 +316,10 @@ and never end an entry.
 
 A leading 'A' or 'D' indicates whether the clue is Across or Down.
 
-Some puzzles reference their clues in other ways, and a reference may be
-anything up to the first '.'.  A number alone is a
+Other references are allowed.  A number alone is a
 [uniclue](https://www.xwordinfo.com/Uniclue), one clue for both entries
-starting at that square; anything else, such as a word labelled by the squares
-at its two ends, is kept as written but not placed in the grid.  A solver can
-tell these puzzles from their references, and decline one it cannot show.
+starting at that square; anything else up to the first '.' is kept but not
+placed in the grid.  A solver may decline either kind.
 
     1. Reposition an icon, maybe ~ DRAGANDDROP
     1-2. A barber's implement ~ RAZOR
@@ -668,8 +666,7 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   `D1. Took a chair ~ SAT` and `D1. Had dinner ~ EAT`.  A tool that looks
   clues up by reference should handle more than one, or at least not fail on
   a repeated reference.
-* A clue reference may be anything up to the first '.'.  One that is not 'A'
-  or 'D' and a number, nor a number alone, is kept but not placed in the grid.
+* A clue reference may be anything up to the first '.'.
 * Markup adds subscript, superscript, and small caps, and formally nests.
 * A reader shows the content of a span whose type it does not know, so a
   later version can add span types.
