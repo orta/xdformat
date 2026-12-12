@@ -138,7 +138,7 @@ rows are "2 Lossy" because the name is a convention, not part of the spec.
 | `solution`, a letter | A-Z in the grid ("Grid") | 1 Clean | |
 | `solution`, the block value (`"#"` or `block`) | `#` or `.` | 1 Clean | |
 | `solution`, `null` (an omitted cell) | `_` | 1 Clean | `ipuz2xd` has no branch that writes `_` for `null` |
-| `solution`, the `empty` value, or no `solution` field | `?` | 2 Lossy | `?` means the cell takes a letter and its solution is not known.  ipuz does not say what an empty value in `solution` means, so this mapping is a reading, not a rule |
+| `solution`, the `empty` value, or no `solution` field | `?` | 2 Lossy | `?` means the cell's solution is not known.  ipuz does not say what an empty value in `solution` means, so this mapping is a reading, not a rule |
 | `solution`, a string longer than one character | A rebus key and `Rebus: 1=HEART` ("Rebus") | 1 Clean | |
 | `solution`, an array (several values, applying in every direction) | `Rebus: 1=A\|B` ([PR #28], "Options") | 2 Lossy | Unclear in ipuz whether the values are alternatives or are all in the cell at once.  A converter that cannot tell follows PR #28's "Converted puzzles": the cells stay unlinked, the source's first value first |
 | `solution`, `{"Across": …, "Down": …}` | `Rebus: 1=PH\|F`, with the direction carried by the answers on the clue lines ([PR #28], "Readings that differ by direction") | 2 Lossy | The Rebus field lists what the cell accepts but not which direction reads which |

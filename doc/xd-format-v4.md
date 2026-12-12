@@ -118,9 +118,9 @@ For the grid:
 * Uppercase A-Z refer to that letter in the solution
 * Either '#' or '.' is a block
 * '\_' means a spacer or non-existing block (usually on the edges)
-* '?' is an unfilled cell: a cell that takes a letter, but whose solution is
-  not known, as in a grid still being constructed, or a puzzle whose solution
-  is missing or only partly recovered
+* '?' is an unfilled cell: a white cell whose solution is not known, whether
+  a letter, a rebus or an empty cell, as in a grid still being constructed, or
+  a puzzle whose solution is missing or only partly recovered
 * Any other character is a rebus key, declared in the 'Rebus' field
 
 ### Rebus
@@ -371,8 +371,8 @@ answers:
     A1. Sugar ___ ~ CONE ~ CANE
 
 An entry that runs through an unfilled cell ('?' in the grid) is not fully
-known.  Its answer has a '?' in place of each such cell, so the answer keeps
-the entry's length and shows which letters are known:
+known.  Its answer has a '?' in place of each such cell, which shows which
+letters are known:
 
     A1. Big name in bricks? ~ L?GO
     A5. Toy on a string ~ ????
