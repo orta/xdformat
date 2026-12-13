@@ -789,6 +789,9 @@ Additional fields:
   separated by spaces (`A1 ^Refs: A2 D4`).
 * `^Hint:` -- an easier clue for the same answer, which a solving app may show
   when the solver asks for help.
+* `^Explanation:` -- how the clue leads to its answer, which a solving app may
+  show after the solve, or when the solver asks.  Unlike a hint, it may give
+  the answer away (`D4 ^Explanation: If you reverse MINED, it is DENIM`).
 * `^Cite:` -- sources for the facts in the clue, as URLs separated by spaces.
 
 ### Sections
@@ -836,7 +839,7 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
 * A Community conventions part lists the metadata fields, clue metadata
   keys and sections that tools agree on, apart from the syntax.  It
   describes the standard fields, and adds Byline, Meta, Meta-Answer, Notes,
-  `^Hint:`, `^Cite:`, `## Notes`, `## End Message`
+  `^Hint:`, `^Explanation:`, `^Cite:`, `## Notes`, `## End Message`
   and `## Start`.
 * The `## Design` section (adopted from Puzzmo's extension, without its
   `<style>` wrapper) replaces the 'Special' field and lowercase special cells.
