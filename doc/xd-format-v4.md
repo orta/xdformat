@@ -58,8 +58,7 @@ A file is divided into sections.  A section should start with a
 `## [Section Name]` heading, which declares the lines after it as that section.
 Headings are case-insensitive, and a section whose heading is not `"metadata"`,
 `"grid"`, `"bars"`, `"clues"`, `"design"` or `"media"` is ignored.  Order is
-unimportant, except that a media section is the last section in the file.
-Other sections in common use are listed in
+unimportant. Other sections in common use are listed in
 [Community conventions](#community-conventions).
 
 ### Implicit sections
@@ -86,8 +85,7 @@ following.  The full example above can be written this way:
     [...]
 
 A design section or a bars section has no place in that order, so a file
-using one needs headings.  [Nearly every .xd file written so far is headingless, so this form
-stays supported; new files should use headings.]
+using one needs headings.
 
 ### Metadata
 
@@ -742,17 +740,8 @@ clue, a metadata field or the notes, and `ref(petal)` for an image in the
 Design section.  Every `ref` names a key that the section defines.  An
 entry may be used more than once.
 
-When a file has a media section, it is the last section in the file.  [The
-media is the bulk of a file that has any, and none of it is needed to read
-the puzzle.  Kept at the end, it leaves the rest readable, a reader that does
-not show media can stop at the heading, and a tool can cut it off or collect
-it without parsing what comes before.]
-
-The section says where each item is, not what it is: the image or clip that
-refers to an entry says how it is used.  A short link may as well stay in
-`src`; a data URI belongs here.
-
-A media section needs headings, like a design section.
+A media section should be the last section in the file, as its data URIs make
+it long and hard to read.
 
 ## Community conventions
 
@@ -874,9 +863,9 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   Inside a quoted value, `\'`, `\"` and `\\` stand for the character after
   the backslash.
 * A `{%clip%}` span carries a sound or a video.
-* A `## Media` section, last in the file, holds a puzzle's images, sounds and
-  videos by key.  An image, a clip or a Design image refers to an entry
-  with `ref`, in place of giving the URI where it is used.
+* A `## Media` section holds a puzzle's images, sounds and videos by key.
+  An image, a clip or a Design image refers to an entry with `ref`, in place
+  of giving the URI where it is used.
 * A `{\literal\}` span passes its content through untouched; it replaces
   backslash escapes, and is how a clue body writes ' ~ '.
 * `{\\}`, an empty literal, is a line break.
