@@ -496,8 +496,8 @@ elsewhere:
     ..A..
     ..B..
 
-The quotes are required.  A quoted value is taken literally, so the ':', ';'
-and ',' inside either form of url are not read as delimiters.
+The quotes are required.  Inside them, the ':', ';' and ',' of either form
+of url are not read as delimiters.
 
 Prefer a data URI.  An .xd file aims to be a single self-contained document,
 and an external image makes the puzzle depend on a host that may not answer
@@ -552,8 +552,9 @@ The CSS-like parser should be able to handle:
 * Opening many characters at once with a comma: `A, B { decoration: circle }`
 * Separating many properties via semi colons: `A { decoration: circle; border-top: true }`
 * An optional trailing semi colon after the last property: `A { decoration: circle; }`
-* Quoted values inside a rule body, within which none of `}`, `:`, `;` or
-  `,` delimits
+* Quoted values inside a rule body, in `'` or `"`, within which none of `}`,
+  `:`, `;` or `,` delimits.  Inside one, `\'`, `\"` and `\\` stand for the
+  character after the backslash
 * Rejecting a comma inside a rule body, where it is never a separator:
   `background-size: 2 2`, never `background-size: 2, 2`
 
@@ -712,9 +713,10 @@ also how to write a '{' followed by a type character:
 
     A2. Empty set {\{}\} ~ NULL
 
-The backslash has no meaning of its own: outside a literal sequence it is
-ordinary text.  Nothing else in a clue body needs escaping, since a bare '~'
-is fine, and a '{' is literal unless a type character follows it.
+The backslash has no meaning of its own: outside a literal sequence and a
+quoted attribute value it is ordinary text.  Nothing else in a clue body
+needs escaping, since a bare '~' is fine, and a '{' is literal unless a type
+character follows it.
 
 An empty literal, `{\\}`, is a line break.
 
@@ -866,6 +868,9 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   later version can add span types.
 * Links and images take named attributes (`href`, `src`, `display`) rather
   than a positional list of parts.
+* A value is quoted with `'` or `"`, in a markup attribute or a Design rule.
+  Inside a quoted value, `\'`, `\"` and `\\` stand for the character after
+  the backslash.
 * A `{%clip%}` span carries a sound or a video.
 * A `## Media` section, last in the file, holds a puzzle's images, sounds and
   videos by key.  An image, a clip or a Design image refers to an entry
