@@ -425,20 +425,14 @@ The spec gives no key a meaning.  The keys in common use are listed in
 ### Design (optional section)
 
 A `## Design` section describes per-cell visual attributes: circles, shading,
-colors, borders, and images.  [It replaces the v3 'Special' field, which designated
-lowercase a-z grid cells as "shaded" or "circle"; parsers may still encounter
-the v3 form in older files.]
-
-The section records how the puzzle looked as published.  Everything in it is
-presentation only: it changes nothing about the solution, the entries, the
-numbering or the clues, and a reader who does not wish to draw the puzzle may
-ignore the whole section.  A bar that ends an entry goes in the
-[Bars](#bars-optional-section) section.
+colors, borders, and images.
 
 The section starts with one or more style definitions, each assigning
 CSS-like properties to a single character, followed by a design grid
 of the same dimensions as the puzzle grid, marking each styled cell with its
 style character and each unstyled cell with '.':
+
+    ## Design
 
     O { decoration: circle }
     S { background: shaded }
@@ -451,40 +445,35 @@ No delimiter is needed between the definitions and the design grid: the
 design grid starts at the first non-blank line after the last definition's
 closing '}'.
 
-Style characters are case-sensitive: a design may use both 'A'-'Z' and
-'a'-'z'.  [An illustrated puzzle can need more than 26 distinct styles.]
+A style character is any one codepoint other than whitespace, '.' and
+`{ } , ; : ' "`, and is case-sensitive.  As a style preference, prefer
+capital letters first.
 
 Defined properties:
 
 * `decoration: circle` -- a circle in the cell
+* `decoration-color: #RRGGBBAA` -- a way to specify the decoration color
 * `background: shaded` -- the cell is shaded; the renderer chooses the color
-* `background: #RRGGBB` -- the cell has this background color
-* `color: #RRGGBB` -- the cell's letter is drawn in this color
+* `background: #RRGGBBAA` -- the cell has this background color
+* `color: #RRGGBBAA` -- the cell's letter is drawn in this color
 * `background-image: url('...')` -- an image drawn under the cell's letter
-* `foreground-image: url('...')` -- an image drawn over the cell's letter
-* `ref(key)` in place of `url('...')` -- the image is taken from the
-  [Media](#media-optional-section) section
-* `background-size: N M` -- an image spans N cells to the right and M cells
+* `background-size: W H` -- an image spans W cells to the right and H cells
   downward; defaults to `1 1`
-* `border-top: true` -- a line drawn on the top edge of the cell
-* `border-left: true` -- a line drawn on the left edge of the cell
+* `foreground-image: url('...')` -- an image drawn over the cell's letter
+* `foreground-size: W H` -- an image spans W cells to the right and H cells
+  downward; defaults to `1 1`
+* `border-top: true | #RRGGBBAA` -- a line drawn on the top edge of the cell
+* `border-left: true | #RRGGBBAA` -- a line drawn on the left edge of the cell
 
-A color is a '#' followed by six hexadecimal digits, red, green and blue, in
-either case: `#FF69B4`.  It is the color as published; where the source only
-says that a cell is shaded, use `background: shaded`.  A property holds one
-color.  [Other color forms, such as names, three-digit hex and `rgb()`, are
-not accepted, so that a color has one spelling.]
+A color is a '#' followed by six or eight hexadecimal digits, red, green,
+blue and optionally alpha.  It is the color as published; where the source
+only says that a cell is shaded, use `background: shaded`.  A property holds
+one color. Unknown properties should be ignored for forwards-compatibility.
 
 A cell may be circled and colored together:
 
     R { decoration: circle; background: #FF69B4 }
     W { background: #000000; color: #FFFFFF }
-
-The syntax is borrowed from CSS, but this is not CSS.  There is no cascade
-beyond the variants below, no inheritance between cells, and no selector
-other than a single style character.  The properties above are the whole
-list.  A reader ignores a property it does not know, and a value it does not
-understand for a property it does, and keeps the rest of the definition.
 
 An image is given as a CSS `url()` with a quoted argument.  The url is either
 a data URI, which keeps the image in the file, or a reference to an image
@@ -508,25 +497,19 @@ long data URI out of the style definitions.  The key is not quoted:
 
     A { background-image: ref(petal) }
 
-An image covering more than one cell is marked at its top-left cell only,
-with 'background-size' giving its size in cells, width first.  The cells it
-covers are left unstyled:
+An image covering more than one cell is defined at its top-left cell only,
+with 'background-size' and 'foreground-size' giving its size in cells, width first:
 
     B { background-image: url('data:image/png;base64,iVBORw0KGgo='); background-size: 2 2 }
 
     B....
     .....
 
-[The two counts are in cells, not the lengths or percentages CSS allows.  A
-crossword is drawn on a grid and a renderer sizes the cells, so an image's
-size is only meaningful as a count of them.]
-
 A cell is drawn in this order: its background, or the fill of a block;
 `background-image`; its circle, borders, number and letter;
 `foreground-image`.  A block may be styled like any other cell.
 
-An image may be animated, as a GIF or an APNG is.  A reader that can play it
-should, and should not show a single frame in its place.
+An image may be animated via formats like GIF or APNG.
 
 The CSS-like parser should be able to handle:
 
@@ -833,6 +816,9 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   and `## Start`.
 * The `## Design` section (adopted from Puzzmo's extension, without its
   `<style>` wrapper) replaces the 'Special' field and lowercase special cells.
+* A design style character may be any codepoint but whitespace, '.' and the
+  characters of the definitions' syntax, so a design is not limited to the
+  52 letters.
 * A `## Bars` section holds the bars of a barred grid.
 * [BREAKING] The Design properties `bar-top` and `bar-left` are renamed
   `border-top` and `border-left`.  They are only drawn; a bar that ends an
