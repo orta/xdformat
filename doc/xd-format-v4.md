@@ -58,8 +58,7 @@ A file is divided into sections.  A section should start with a
 `## [Section Name]` heading, which declares the lines after it as that section.
 Headings are case-insensitive, and a section whose heading is not `"metadata"`,
 `"grid"`, `"bars"`, `"clues"`, `"design"` or `"media"` is ignored.  Order is
-unimportant, except that a media section is the last section in the file.
-Other sections in common use are listed in
+unimportant. Other sections in common use are listed in
 [Community conventions](#community-conventions).
 
 ### Implicit sections
@@ -86,8 +85,7 @@ following.  The full example above can be written this way:
     [...]
 
 A design section or a bars section has no place in that order, so a file
-using one needs headings.  [Nearly every .xd file written so far is headingless, so this form
-stays supported; new files should use headings.]
+using one needs headings.
 
 ### Metadata
 
@@ -737,18 +735,6 @@ An entry is used by naming its key: `ref: whale` on an image or a clip in a
 clue, a metadata field or the notes, and `ref(petal)` for an image in the
 Design section.  Every `ref` names a key that the section defines.  An
 entry may be used more than once.
-
-When a file has a media section, it is the last section in the file.  [The
-media is the bulk of a file that has any, and none of it is needed to read
-the puzzle.  Kept at the end, it leaves the rest readable, a reader that does
-not show media can stop at the heading, and a tool can cut it off or collect
-it without parsing what comes before.]
-
-The section says where each item is, not what it is: the image or clip that
-refers to an entry says how it is used.  A short link may as well stay in
-`src`; a data URI belongs here.
-
-A media section needs headings, like a design section.
 
 ## Community conventions
 
