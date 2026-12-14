@@ -279,6 +279,8 @@ dimensions as the puzzle grid, with one character per cell:
 * '-' -- a bar on the cell's top edge
 * '+' -- both
 
+For example:
+
     ## Grid
 
     AHIS
