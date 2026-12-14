@@ -736,6 +736,9 @@ clue, a metadata field or the notes, and `ref(petal)` for an image in the
 Design section.  Every `ref` names a key that the section defines.  An
 entry may be used more than once.
 
+A media section should be the last section in the file, as its data URIs make
+it long and hard to read.
+
 ## Community conventions
 
 The xd specification above says how a file is read.  This part names the
@@ -853,9 +856,9 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
 * Links and images take named attributes (`href`, `src`, `display`) rather
   than a positional list of parts.
 * A `{%clip%}` span carries a sound or a video.
-* A `## Media` section, last in the file, holds a puzzle's images, sounds and
-  videos by key.  An image, a clip or a Design image refers to an entry
-  with `ref`, in place of giving the URI where it is used.
+* A `## Media` section holds a puzzle's images, sounds and videos by key.
+  An image, a clip or a Design image refers to an entry with `ref`, in place
+  of giving the URI where it is used.
 * A `{\literal\}` span passes its content through untouched; it replaces
   backslash escapes, and is how a clue body writes ' ~ '.
 * `{\\}`, an empty literal, is a line break.
