@@ -505,9 +505,10 @@ with 'background-size' and 'foreground-size' giving its size in cells, width fir
     B....
     .....
 
-A cell is drawn in this order: its background, or the fill of a block;
-`background-image`; its circle, borders, number and letter;
-`foreground-image`.  A block may be styled like any other cell.
+The grid is drawn in layers, each over the one before: every cell's
+background, or the fill of a block; `background-image`; the grid lines and
+outline; circles, borders, numbers and letters; `foreground-image`.  A block
+may be styled like any other cell.
 
 An image may be animated via formats like GIF or APNG.
 
@@ -540,6 +541,30 @@ The CSS-like parser should be able to handle:
   character after the backslash
 * Rejecting a comma inside a rule body, where it is never a separator:
   `background-size: 2 2`, never `background-size: 2, 2`
+
+#### Grid styling
+
+Some properties belong to the whole grid rather than to a cell.  They are set
+on `Grid`, a definition that marks no cells:
+
+    ## Design
+
+    Grid { line-color: #F5E6A3; outline-color: #1F4E9C }
+    O { decoration: circle }
+
+    ...O...
+    ..O.O..
+    ...O...
+
+Defined properties:
+
+* `line-color: #RRGGBBAA | none` -- the lines between cells, and the outline unless
+  `outline-color` is given
+* `outline-color: #RRGGBBAA` -- the line around the outside of the grid
+* `block-color: #RRGGBBAA` -- the fill of every block
+
+A cell's `border-top` or `border-left` is drawn over the grid line on that
+edge, and a block's own `background` is drawn in place of `block-color`.
 
 #### Design variants
 
@@ -828,6 +853,8 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
 * It is possible to represent images in the grid, under or over the letters
 * `## Design: dark` and `## Design: solved` sections override the Design
   section in dark mode and once the puzzle is solved.
+* A `Grid` definition in the Design section colors the grid's lines, its
+  outline and its blocks.
 * [BREAKING] A clue line holds a ' ~ '-separated list of answers, usually of
   size one; a Schrödinger slot can list more than one fill.  A tool
   that expects one answer should take the first, or at least not fail on a
