@@ -468,7 +468,11 @@ Defined properties:
 A color is a '#' followed by six or eight hexadecimal digits, red, green,
 blue and optionally alpha.  It is the color as published; where the source
 only says that a cell is shaded, use `background: shaded`.  A property holds
-one color. Unknown properties should be ignored for forwards-compatibility.
+one color.
+
+For forwards-compatibility, a reader should ignore a property it does not
+know, and a definition whose selector (the part before the '{') it does not
+know.
 
 A cell may be circled and colored together:
 
