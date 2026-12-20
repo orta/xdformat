@@ -148,10 +148,6 @@ On top of the grammar:
   appear in the grid.
 * An option of a rule with several keys has one segment per key.
 
-[',' separated rules in v3.  It is reserved so that a v3 field such as
-`1=OIL,2=WATER` is an error, rather than one rule whose value is
-`OIL,2=WATER`.]
-
 #### Options
 
 The first option is the cell's solution, which an app shows when the cell is
@@ -176,7 +172,7 @@ Apart from the escapes, every character is literal, including '/' and '=':
     Rebus: 1=/ 2=\| 3=\, 4=\( 5=\\
 
 Cells that share the key of a rule with one key each choose among its options
-on their own.  In HEIGHTANDWEIGHT, either EIGHT may be written as 8:
+on their own.  For example: HEIGHTANDWEIGHT, either EIGHT may be written as 8:
 
     Rebus: 1=EIGHT|8
 
@@ -662,7 +658,7 @@ in the run of text, and `block` renders it on its own line:
 
 A clip is a sound or a video.  Its content is the text a reader shows when it
 cannot play the clip, and may be empty.  `type` is required, and is `audio`
-or `video`.  [A link to a clip often doesn't show which it is.]
+or `video`.
 
     A18. Name this tune: {%Listen | src: https://example.com/tune.mp3; type: audio%} ~ YESTERDAY
 
@@ -672,9 +668,6 @@ has one or the other, not both:
 
     A17. Pictured: {!A sperm whale | ref: whale!} ~ AHAB
     A18. Name this tune: {%Listen | ref: tune; type: audio%} ~ YESTERDAY
-
-[`ref` keeps the clue readable.  A data URI in `src` puts thousands of
-characters in the middle of a clue line.]
 
 <!-- A color is its text, with `light` and `dark` giving the color to render it
 in under a light theme and under a dark theme:
@@ -808,8 +801,10 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   no meaning in it.  [v3 corpus files that used '/' by convention for
   Schrödinger or directional cells read differently now, and need migrating.]
 * [BREAKING] Rules in the 'Rebus' field are separated only by whitespace.
-  ',', '(' and ')' are reserved and '\' escapes, so a v3 field such as
-  `1=OIL,2=WATER` is now an error and needs migrating to `1=OIL 2=WATER`.
+  ',', '(' and ')' are reserved and '\' escapes.  [',' separated rules in v3.
+  It is reserved so that a v3 field such as `1=OIL,2=WATER` is an error,
+  rather than one rule whose value is `OIL,2=WATER`, and needs migrating to
+  `1=OIL 2=WATER`.]
 * Cells that change together are linked by giving their keys to one rule
   (`12345=CIGAR|PENIS`).
 * A clue line ending in ' ~' has an empty answer.
