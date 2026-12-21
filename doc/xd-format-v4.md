@@ -6,6 +6,8 @@
 
 * The [`xdformat`](../README.md) Python package in this repo has the reference parser and serializer, and converters from Across-Lite .puz (`puz2xd`) and .ipuz (`ipuz2xd`).
 
+* For all JavaScript runtimes (web/server/etc) [xd-crossword-tools](https://github.com/puzzmo-com/xd-crossword-tools) offers comprehensive tooling for import/export across most known Crossword files, mechanical editing, migration tooling and LSP support for editors.
+
 * The full download/convert/analyze pipeline, including converters for other publisher-specific formats, lives at [century-arcade/xd](https://github.com/century-arcade/xd). Its validator is on PyPI as [`xdlint`](https://pypi.org/project/xdlint/) (`pip install xdlint`, or `uvx xdlint`).
 
 ## Full Example
@@ -172,7 +174,7 @@ Apart from the escapes, every character is literal, including '/' and '=':
     Rebus: 1=/ 2=\| 3=\, 4=\( 5=\\
 
 Cells that share the key of a rule with one key each choose among its options
-on their own.  For example: HEIGHTANDWEIGHT, either EIGHT may be written as 8:
+on their own.  For example, in HEIGHTANDWEIGHT, either EIGHT may be written as 8:
 
     Rebus: 1=EIGHT|8
 
@@ -299,19 +301,19 @@ For example:
     D2. That guy ~ HE
     [...]
 
-An entry ends at a bar as it does at a block or at the edge of the grid, and
-cells are numbered with the bars in place.  Above, the bars cut the grid into
-quarters, so the first row holds two entries, AH and IS, and the first column
-holds AM and AT.  [Each bar is the left or top edge of exactly
-one cell, so a grid's bars can be written only one way.]
+A grid entry ends at a bar as it does at a block or at the edge of the grid,
+and a reader handles both, even in the same puzzle.  Bars and blocks both
+count when cells are numbered. Above, the bars cut the grid into quarters, so
+the first row holds two entries, AH and IS, and the first column holds AM
+and AD. `border-*` do not influence the grid entries.
+
+In readers, a bar is rendered, so a barred puzzle needs no `border-top` or
+`border-left` in the Design section. A `border-top` or `border-left` color on the
+same edge colors the bar.
 
 A block may be written '#', as in the puzzle grid, and is read as '.'.  A bar
 on the outer edge of the grid, or between a cell and a block, changes nothing
 and is ignored.
-
-A reader cannot skip this section: without the bars it would find the wrong
-entries.  `border-top` and `border-left` in the Design section are only drawn,
-and never end an entry.
 
 ### Clues
 
@@ -350,9 +352,8 @@ is the clue 'Book look-up' with the single answer INDEX.
 A clue body may carry inline markup for italics, links, images and more; the
 syntax is given in [xdown Formatting](#xdown-formatting) below.
 
-An answer is what the clue means, written out in full with any rebuses
-expanded; rebus keys never appear in answers.  [This makes clue/answer lines
-independently useful.]  Most clues have exactly one answer.
+The answers are what the clue means, written out in full with any rebuses
+expanded; rebus keys never appear in answers. Most clues have exactly one answer.
 
 A clue whose slot has several fills that answer it (a Schrödinger slot) can
 list them, with the one the cells' solutions spell first.  Which fills to list
@@ -386,8 +387,7 @@ unverified, not as errors.
 
 An empty answer is written as a ' ~' that ends the line, ignoring trailing
 whitespace.  The ' ~' is removed, the rest of the line is read as above, and
-the empty answer is listed last, even when it is the solution.  [A trailing
-space would be lost to editors that trim whitespace.]
+the empty answer is listed last, even when it is the solution.
 
     A5. What's uttered by a mime ~
 
@@ -458,13 +458,15 @@ Defined properties:
 * `foreground-image: url('...')` -- an image drawn over the cell's letter
 * `foreground-size: W H` -- an image spans W cells to the right and H cells
   downward; defaults to `1 1`
-* `border-top: true | #RRGGBBAA` -- a line drawn on the top edge of the cell
-* `border-left: true | #RRGGBBAA` -- a line drawn on the left edge of the cell
+* `border-top: true | #RRGGBBAA` -- a visual line drawn on the top edge of
+  the cell
+* `border-left: true | #RRGGBBAA` -- a visual line drawn on the left edge of
+  the cell
 
 A color is a '#' followed by six or eight hexadecimal digits, red, green,
 blue and optionally alpha.  It is the color as published; where the source
-only says that a cell is shaded, use `background: shaded`.  A property holds
-one color.
+only says that a cell is shaded, use `background: shaded`.  A property can
+hold only one color.
 
 For forwards-compatibility, a reader should ignore a property it does not
 know, and a definition whose selector (the part before the '{') it does not
@@ -578,10 +580,8 @@ no definition in the Design section, as C is above.
 
 `none` turns a property off: `background: none`.
 
-A reader skips a variant with a mode it does not know.  [An older reader then
-never shows the solver something meant for after the solve.]
-
-Modes are case-insensitive and their order in a heading does not matter.
+A reader skips a variant with a mode it does not know. Modes are case-insensitive
+and their order in the heading does not matter.
 
 ### xdown Formatting
 
@@ -591,8 +591,7 @@ character again, and a closing '}'.
 
 Markup is available only in clue bodies and the values of metadata fields.
 Metadata field keys, answers, and the grid are plain text; markup syntax
-appearing in them is not interpreted.  [The markup represents the rendered
-form, as it appeared in the original medium.]
+appearing in them is not interpreted.
 
 Every ASCII punctuation character is reserved as a type character:
 
@@ -669,13 +668,6 @@ has one or the other, not both:
     A17. Pictured: {!A sperm whale | ref: whale!} ~ AHAB
     A18. Name this tune: {%Listen | ref: tune; type: audio%} ~ YESTERDAY
 
-<!-- A color is its text, with `light` and `dark` giving the color to render it
-in under a light theme and under a dark theme:
-
-    A18. The {#red | light: #c00000; dark: #ff6666#} planet ~ MARS
-
-Both are required. -->
-
 One of them turns markup off:
 
 * `{\literal\}` -- content passed through untouched
@@ -715,10 +707,10 @@ The value is a URI, either a link or a data URI.  It runs to the end of the
 line and is not quoted.  A key is made of letters, digits, '-' and '\_', is
 case-insensitive, and is defined once.  Blank lines are ignored.
 
-An entry is used by naming its key: `ref: whale` on an image or a clip in a
+An item is used by naming its key: `ref: whale` on an image or a clip in a
 clue, a metadata field or the notes, and `ref(petal)` for an image in the
 Design section.  Every `ref` names a key that the section defines.  An
-entry may be used more than once.
+item may be used more than once.
 
 A media section should be the last section in the file, as its data URIs make
 it long and hard to read.
@@ -730,7 +722,7 @@ metadata fields, clue metadata keys and sections that tools have agreed on.
 A writer that records one of these things should use the name given here.
 
 A value is free text and may carry [xdown](#xdown-formatting) markup, unless
-its entry says otherwise.
+the description says otherwise.
 
 ### Metadata fields
 
@@ -819,9 +811,8 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   characters of the definitions' syntax, so a design is not limited to the
   52 letters.
 * A `## Bars` section holds the bars of a barred grid.
-* [BREAKING] The Design properties `bar-top` and `bar-left` are renamed
-  `border-top` and `border-left`.  They are only drawn; a bar that ends an
-  entry goes in the Bars section.
+* [BREAKING] The Puzzmo extension's Design properties `bar-top` and `bar-left`
+   are renamed `border-top` and `border-left`.
 * A design cell may carry a background color and a letter color, as published.
   A circle is `decoration: circle`, so that a cell can be circled and colored.
 * It is possible to represent images in the grid, under or over the letters
@@ -849,7 +840,7 @@ still open are tracked in [issues](https://github.com/century-arcade/xdformat/is
   the backslash.
 * A `{%clip%}` span carries a sound or a video.
 * A `## Media` section holds a puzzle's images, sounds and videos by key.
-  An image, a clip or a Design image refers to an entry with `ref`, in place
+  An image, a clip or a Design image refers to an item with `ref`, in place
   of giving the URI where it is used.
 * A `{\literal\}` span passes its content through untouched; it replaces
   backslash escapes, and is how a clue body writes ' ~ '.
